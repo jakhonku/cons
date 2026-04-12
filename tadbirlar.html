@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsertlar Kalendari - O'zbekiston Davlat Konservatoriyasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+        body { background-color: #0f1429; color: white; -webkit-font-smoothing: antialiased; }
+        .subpage-hero { 
+            padding-top: 140px; 
+            padding-bottom: 40px; 
+            background: linear-gradient(to bottom, #1a2245, #0f1429);
+            text-align: left;
+        }
+        
+        /* Featured Posters at the Top */
+        .featured-events {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .event-card-premium {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+        
+        .event-card-premium:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .event-card-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            filter: brightness(0.8);
+            transition: 0.4s;
+        }
+        
+        .event-card-premium:hover .event-card-img {
+            filter: brightness(1);
+            transform: scale(1.05);
+        }
+        
+        .event-card-content {
+            padding: 25px;
+        }
+        
+        .event-tag {
+            background: var(--color-accent);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        
+        .event-card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        /* Interactive Split Layout */
+        .events-interactive-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .calendar-nav-box {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .calendar-ui {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .day-active-dot {
+            width: 5px;
+            height: 5px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            margin-top: 4px;
+        }
+        
+        .daily-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .daily-event-item {
+            display: flex;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            gap: 25px;
+            align-items: center;
+            transition: 0.3s;
+        }
+        
+        .daily-event-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .time-badge {
+            min-width: 80px;
+            padding: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            text-align: center;
+            color: var(--color-accent);
+            font-weight: 800;
+        }
+        
+        @media (max-width: 1100px) {
+            .events-interactive-grid { grid-template-columns: 1fr; }
+            .calendar-nav-box { position: static; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="header-left">
+          <div class="logo-wrapper">
+            <img src="/logo.jpg" alt="Logo" class="logo-img">
+          </div>
+          <button class="menu-btn" id="menuBtn">
+            <div class="nav-icon-lines">
+              <span></span><span></span><span></span>
+            </div>
+          </button>
+        </div>
+        <div class="header-actions" style="margin-left:auto; padding-right:40px; display:flex; gap:15px; align-items:center;">
+           <span style="color:var(--color-accent); font-weight:700; font-size:0.8rem;">SAN'AT DARGOHI</span>
+           <a href="/" class="header-btn" style="background:var(--color-accent); color:#000; font-weight:800; border-radius:10px;">BOSH SAHIFA</a>
+        </div>
+    </header>
+
+    <main class="subpage-hero">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+                <div>
+                    <nav class="breadcrumbs">
+                        <a href="/">ASOSIY</a> <span style="margin:0 10px; opacity:0.3;">/</span> <span style="color:var(--color-accent)">TADBIRLAR</span>
+                    </nav>
+                    <h1 style="font-size: 3.8rem; letter-spacing: -0.02em; margin-top:10px;">AFISHALAR</h1>
+                </div>
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <p style="color: rgba(255,255,255,0.5);">Bugungi sana:</p>
+                    <p style="font-size: 1.2rem; font-weight: 700;">12-Aprel, 2026</p>
+                </div>
+            </div>
+
+            <!-- Featured List -->
+            <div class="featured-events">
+                <div class="event-card-premium">
+                    <img src="https://images.unsplash.com/photo-1514320297442-7012ec68565c?auto=format&fit=crop&q=80&w=800" class="event-card-img">
+                    <div class="event-card-content">
+                        <span class="event-tag">Konsert</span>
+                        <h3 class="event-card-title">SIMFONIK ORKESTR: BAHOR OHANGLARI</h3>
+                        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:20px;">Dirijyor: O'zbekistonda xizmat ko'rsatgan san'at arbobi.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:700; color:var(--color-accent);">15-APREL, 19:00</span>
+                            <button style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:white; padding:8px 15px; border-radius:8px; cursor:pointer;">BATAFSIL</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card-premium">
+                    <img src="https://images.unsplash.com/photo-1465821508027-56738324c08e?auto=format&fit=crop&q=80&w=800" class="event-card-img">
+                    <div class="event-card-content">
+                        <span class="event-tag">Mahorat darsi</span>
+                        <h3 class="event-card-title">KLASSIK FORTEPIANO: MASTER KLASS</h3>
+                        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:20px;">Xalqaro tanlovlar g'olibidan maxsus dars seminar.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:700; color:var(--color-accent);">18-APREL, 14:00</span>
+                            <button style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:white; padding:8px 15px; border-radius:8px; cursor:pointer;">QATNASHISH</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card-premium">
+                    <img src="https://images.unsplash.com/photo-1520529123893-2751bfa663ef?auto=format&fit=crop&q=80&w=800" class="event-card-img">
+                    <div class="event-card-content">
+                        <span class="event-tag">Opera</span>
+                        <h3 class="event-card-title">O'ZBEK OPERASI DURDONALARI</h3>
+                        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:20px;">Vokal fakulteti iqtidorli talabalari ijrosida.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:700; color:var(--color-accent);">22-APREL, 18:00</span>
+                            <button style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:white; padding:8px 15px; border-radius:8px; cursor:pointer;">BATAFSIL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="events-interactive-grid">
+                <!-- Calendar Side -->
+                <div class="calendar-nav-box">
+                    <div class="calendar-ui">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+                            <h3 style="font-size:1.4rem;">APREL 2026</h3>
+                            <div style="display:flex; gap:10px;">
+                                <i class="fas fa-arrow-left" style="opacity:0.5; cursor:pointer;"></i>
+                                <i class="fas fa-arrow-right" style="cursor:pointer;"></i>
+                            </div>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-day-name">Du</div>
+                            <div class="calendar-day-name">Se</div>
+                            <div class="calendar-day-name">Ch</div>
+                            <div class="calendar-day-name">Pa</div>
+                            <div class="calendar-day-name">Ju</div>
+                            <div class="calendar-day-name">Sh</div>
+                            <div class="calendar-day-name">Ya</div>
+                            
+                            <div class="calendar-day">1</div>
+                            <div class="calendar-day">2</div>
+                            <div class="calendar-day has-event">3<div class="day-active-dot"></div></div>
+                            <div class="calendar-day">4</div>
+                            <div class="calendar-day">5</div>
+                            <div class="calendar-day">6</div>
+                            <div class="calendar-day">7</div>
+                            <div class="calendar-day">8</div>
+                            <div class="calendar-day">9</div>
+                            <div class="calendar-day">10</div>
+                            <div class="calendar-day">11</div>
+                            <div class="calendar-day active">12</div>
+                            <div class="calendar-day has-event">13<div class="day-active-dot"></div></div>
+                            <div class="calendar-day">14</div>
+                            <div class="calendar-day has-event">15<div class="day-active-dot"></div></div>
+                            <div class="calendar-day">16</div>
+                            <div class="calendar-day">17</div>
+                            <div class="calendar-day has-event">18<div class="day-active-dot"></div></div>
+                            <div class="calendar-day">19</div>
+                            <div class="calendar-day">20</div>
+                            <div class="calendar-day">21</div>
+                            <div class="calendar-day has-event">22<div class="day-active-dot"></div></div>
+                            <div class="calendar-day">23</div>
+                            <div class="calendar-day">24</div>
+                            <div class="calendar-day">25</div>
+                            <div class="calendar-day">26</div>
+                            <div class="calendar-day">27</div>
+                            <div class="calendar-day">28</div>
+                            <div class="calendar-day">29</div>
+                            <div class="calendar-day">30</div>
+                        </div>
+                    </div>
+                    <p style="margin-top:20px; font-size:0.9rem; opacity:0.5; text-align:center;">Sana ustiga bosib kungi tadbirlarni ko'ring</p>
+                </div>
+
+                <!-- Events Side -->
+                <div class="daily-list">
+                    <h2 style="margin-bottom:20px; font-size:1.8rem;">12-APREL TADBIRLARI</h2>
+                    
+                    <div class="daily-event-item">
+                        <div class="time-badge">18:30</div>
+                        <div style="flex:1;">
+                            <h4 style="font-size:1.2rem; margin-bottom:5px;">SIMFONIK ORKESTR GALA-KONSERTI</h4>
+                            <p style="opacity:0.6; font-size:0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right:8px; color:var(--color-accent);"></i> Katta Zallar saroyi, 1-qavat</p>
+                        </div>
+                        <i class="fas fa-chevron-right" style="opacity:0.2;"></i>
+                    </div>
+
+                    <div class="daily-event-item">
+                        <div class="time-badge">14:00</div>
+                        <div style="flex:1;">
+                            <h4 style="font-size:1.2rem; margin-bottom:5px;">XALQ CHOLG'ULARI ANSAMBLI IJROSI</h4>
+                            <p style="opacity:0.6; font-size:0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right:8px; color:var(--color-accent);"></i> Kichik zal, 4-auditoriya</p>
+                        </div>
+                        <i class="fas fa-chevron-right" style="opacity:0.2;"></i>
+                    </div>
+
+                    <div class="daily-event-item">
+                        <div class="time-badge">10:00</div>
+                        <div style="flex:1;">
+                            <h4 style="font-size:1.2rem; margin-bottom:5px;">ILMIY-AMALIY KONFERENSIYA</h4>
+                            <p style="opacity:0.6; font-size:0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right:8px; color:var(--color-accent);"></i> Ma'ruzalar zali</p>
+                        </div>
+                        <i class="fas fa-chevron-right" style="opacity:0.2;"></i>
+                    </div>
+
+                    <div style="background:rgba(212, 175, 55, 0.05); padding:30px; border-radius:24px; border:1px dashed rgba(212, 175, 55, 0.2); text-align:center; margin-top:20px;">
+                        <p style="opacity:0.7;">Barcha tadbirlar uchun chiptalarni konservatoriya kassa bo'limidan olishingiz mumkin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" style="padding-top:100px;">
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 O'zbekiston Davlat Konservatoriyasi.
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

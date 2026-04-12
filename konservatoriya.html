@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konservatoriya - O'zbekiston Davlat Konservatoriyasi</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --sidebar-bg: #050a18;
+      --sidebar-active: #0c162d;
+      --accent: #d4af37;
+      --text-dim: rgba(255,255,255,0.7);
+    }
+    body { background: #02060f; color: white; font-family: 'Outfit', sans-serif; margin: 0; overflow-x: hidden; }
+    
+    .page-container { display: flex; min-height: 100vh; padding-top: 100px; }
+    
+    /* Header Styles */
+    .global-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 100px;
+      background: rgba(2, 6, 15, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      padding: 0 40px; /* Reduced from 60px for better visibility */
+      justify-content: space-between;
+    }
+    
+    /* Sidebar Styles */
+    .sidebar {
+      width: 320px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid rgba(212,175,55,0.1);
+      padding: 40px 0;
+      position: sticky;
+      top: 100px;
+      height: calc(100vh - 100px);
+    }
+    .sidebar-title {
+      padding: 0 30px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .sidebar-menu { list-style: none; padding: 0; margin: 0; }
+    .sidebar-item {
+      padding: 18px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: 0.3s;
+      border-left: 4px solid transparent;
+      cursor: pointer;
+    }
+    .sidebar-item i { font-size: 1.2rem; width: 25px; text-align: center; }
+    .sidebar-item span { font-weight: 500; font-size: 0.95rem; }
+    
+    .sidebar-item:hover {
+      background: rgba(255,255,255,0.03);
+      color: white;
+    }
+    .sidebar-item.active {
+      background: var(--sidebar-active);
+      color: white;
+      border-left-color: var(--accent);
+    }
+    .sidebar-item.active span { color: var(--accent); }
+    .sidebar-item.active i { color: var(--accent); }
+
+    /* Content Area */
+    .content-area { flex: 1; padding: 60px 80px; max-width: 1000px; }
+    .content-card { animation: fadeInUp 0.5s ease-out; }
+    .content-card h1 { font-size: 2.5rem; margin-bottom: 25px; color: var(--accent); }
+    .content-card p { line-height: 1.8; color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Header for this page -->
+  <header class="global-header">
+       <a href="index.html" style="color:white; text-decoration:none; display:flex; align-items:center; gap:10px;">
+         <img src="logo.png" style="height:50px;" onerror="this.style.display='none'">
+         <div style="line-height:1.2;">
+           <div style="font-weight:700; font-size:1.1rem; letter-spacing:1px;">DAVLAT KONSERVATORIYASI</div>
+           <div style="font-size:0.65rem; color:var(--accent); letter-spacing:1px; text-transform:uppercase;">Uzbekistan State Conservatory</div>
+         </div>
+       </a>
+       <nav style="display:flex; align-items:center; gap:25px;">
+         <a href="konservatoriya.html" style="color:var(--accent); text-decoration:none; font-weight:600; font-size:0.75rem; text-transform:uppercase;">KONSERVATORIYA</a>
+         <a href="talim.html" style="color:white; text-decoration:none; font-weight:600; font-size:0.75rem; text-transform:uppercase; transition:0.3s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='white'">TA'LIM</a>
+         <a href="ilmiy.html" style="color:white; text-decoration:none; font-weight:600; font-size:0.75rem; text-transform:uppercase; transition:0.3s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='white'">ILMIY FAOLIYAT</a>
+         <a href="index.html" style="color:white; text-decoration:none; font-weight:600; font-size:0.75rem; letter-spacing:1px; text-transform:uppercase; border:1px solid var(--accent); padding:10px 20px; border-radius:30px; transition:0.3s;" onmouseover="this.style.background='var(--accent)'; this.style.color='black'" onmouseout="this.style.background='transparent'; this.style.color='white'">Asosiy</a>
+       </nav>
+  </header>
+
+  <div class="page-container">
+    <!-- Sidebar Navigator -->
+    <aside class="sidebar">
+      <div class="sidebar-title">KONSERVATORIYA</div>
+      <div class="sidebar-menu">
+        <a onclick="showSection('history', this)" class="sidebar-item">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Konservatoriya tarixi</span>
+        </a>
+        <a onclick="showSection('structure', this)" class="sidebar-item active">
+          <i class="fa-solid fa-grip"></i>
+          <span>Konservatoriya tarkibiy tuzilmasi</span>
+        </a>
+        <a onclick="showSection('faculties', this)" class="sidebar-item">
+          <i class="fa-solid fa-building-columns"></i>
+          <span>Fakultet va Kafedralar</span>
+        </a>
+        <a onclick="showSection('leadership', this)" class="sidebar-item">
+          <i class="fa-solid fa-user-tie"></i>
+          <span>Rahbariyat</span>
+        </a>
+        <a onclick="showSection('legal', this)" class="sidebar-item">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Me'yoriy-huquqiy hujjatlar</span>
+        </a>
+        <a onclick="showSection('international', this)" class="sidebar-item">
+          <i class="fa-solid fa-globe"></i>
+          <span>Xalqaro hamkorlik</span>
+        </a>
+        <a onclick="showSection('links', this)" class="sidebar-item">
+          <i class="fa-solid fa-link"></i>
+          <span>Foydali havolalar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="content-area">
+      <div id="content-container">
+        <!-- Initial content will be injected by JS -->
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sections = {
+      history: {
+        title: "Konservatoriya tarixi",
+        content: `<p>O'zbekiston Davlat Konservatoriyasi 1936-yilda tashkil etilgan bo'lib, Markaziy Osiyodagi eng qadimgi va nufuzli oliy musiqa ta'lim muassasasi hisoblanadi. O'tgan yillar davomida bu yerda dunyoga mashhur kompozitorlar, ijrochilar va musiqashunoslar yetishib chiqqan.</p>
+                  <div style="margin-top:30px; display:flex; gap:20px;">
+                    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:10px;">
+                      <h2 style="color:var(--accent); font-size:2.5rem; margin:0;">85+</h2>
+                      <p style="font-size:0.8rem; margin:5px 0;">Yillik tarix</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:10px;">
+                      <h2 style="color:var(--accent); font-size:2.5rem; margin:0;">5000+</h2>
+                      <p style="font-size:0.8rem; margin:5px 0;">Bitiruvchilar</p>
+                    </div>
+                  </div>`
+      },
+      structure: {
+        title: "Konservatoriya tarkibiy tuzilmasi",
+        content: `<p>Konservatoriya zamonaviy boshqaruv tizimiga ega. Bizning tuzilmamiz o'quv, ilmiy va ijodiy jarayonlarni samarali boshqarishga yo'naltirilgan.</p>
+                  <div style="margin-top:40px; display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div style="background:rgba(255,255,255,0.03); padding:30px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);">
+                      <i class="fa-solid fa-sitemap" style="color:var(--accent); font-size:1.5rem; margin-bottom:15px;"></i>
+                      <h3 style="margin-top:0;">Fakultetlar</h3>
+                      <p style="font-size:0.9rem; opacity:0.7;">Institutda 5 ta asosiy yo'nalish bo'yicha mutaxassislar tayyorlovchi fakultetlar mavjud.</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03); padding:30px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);">
+                      <i class="fa-solid fa-users-gear" style="color:var(--accent); font-size:1.5rem; margin-bottom:15px;"></i>
+                      <h3 style="margin-top:0;">Kafedralar</h3>
+                      <p style="font-size:0.9rem; opacity:0.7;">30 dan ortiq mutaxassislik kafedralari ta'lim sifatini nazorat qiladi.</p>
+                    </div>
+                  </div>`
+      },
+      leadership: {
+        title: "Rahbariyat",
+        content: `<p>Konservatoriya rahbariyati tajribali professor-o'qituvchilar va san'at arboblaridan tashkil topgan.</p>
+                  <div style="display:flex; flex-direction:column; gap:15px; margin-top:30px;">
+                    <div style="display:flex; align-items:center; gap:20px; background:rgba(212,175,55,0.05); padding:20px; border-radius:12px;">
+                       <div style="width:60px; height:60px; background:var(--accent); border-radius:50%;"></div>
+                       <div>
+                         <h4 style="margin:0; font-size:1.2rem;">O'rinboyev Kamoliddin Turdimurotovich</h4>
+                         <p style="margin:5px 0; color:var(--accent); font-size:0.9rem;">Rektor, Professor</p>
+                       </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,0.03); padding:20px; border-radius:12px;">
+                       <div style="width:60px; height:60px; background:#333; border-radius:50%;"></div>
+                       <div>
+                         <h4 style="margin:0; font-size:1.1rem;">Ismoilov Bahrom</h4>
+                         <p style="margin:5px 0; opacity:0.7; font-size:0.9rem;">O'quv ishlari bo'yicha prorektor</p>
+                       </div>
+                    </div>
+                  </div>`
+      },
+      international: {
+        title: "Xalqaro hamkorlik",
+        content: `<p>Biz dunyoning 50 dan ortiq yetakchi musiqa akademiyalari va universitetlari bilan hamkorlik qilamiz.</p>
+                  <ul style="color:rgba(255,255,255,0.7); line-height:2;">
+                    <li>Moskva davlat konservatoriyasi (Rossiya)</li>
+                    <li>Vena musiqa universiteti (Avstriya)</li>
+                    <li>Turkiya milliy konservatoriyasi</li>
+                    <li>Santyago de Kompostela (Ispaniya)</li>
+                  </ul>`
+      }
+    };
+
+    function showSection(id, element) {
+      const container = document.getElementById('content-container');
+      const section = sections[id] || { title: "Tez orada...", content: "<p>Ushbu bo'lim ustida ish olib borilmoqda.</p>" };
+      
+      // Update UI active state
+      document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+
+      // Update Content with animation
+      container.innerHTML = `
+        <div class="content-card">
+          <h4 style="color:var(--accent); text-transform:uppercase; letter-spacing:3px; font-size:0.8rem; margin-bottom:10px;">Bo'lim</h4>
+          <h1>${section.title}</h1>
+          ${section.content}
+        </div>
+      `;
+    }
+
+    // Default load
+    window.onload = () => {
+      showSection('structure', document.querySelector('.sidebar-item.active'));
+    };
+  </script>
+
+</body>
+</html>

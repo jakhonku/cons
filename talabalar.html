@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talabalar - O'zbekiston Davlat Konservatoriyasi</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --sidebar-bg: #050a18;
+      --sidebar-active: #0c162d;
+      --accent: #d4af37;
+      --text-dim: rgba(255, 255, 255, 0.7);
+      --bg-dark: #070d19;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .page-container {
+      display: flex;
+      min-height: 100vh;
+      padding-top: 100px;
+    }
+
+    /* Header Styles */
+    .global-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 100px;
+      background: rgba(4, 8, 20, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      justify-content: space-between;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      width: 380px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 60px 0;
+      position: sticky;
+      top: 100px;
+      height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      padding: 0 45px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-item {
+      padding: 22px 45px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-left: 5px solid transparent;
+      cursor: pointer;
+    }
+
+    .sidebar-item i {
+      font-size: 1.4rem;
+      width: 30px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .sidebar-item span {
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: white;
+    }
+
+    .sidebar-item.active {
+      background: var(--sidebar-active);
+      color: white;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar-item.active span {
+      color: var(--accent);
+    }
+
+    .sidebar-item.active i {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      padding: 60px 80px;
+    }
+
+    .content-card {
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    .section-title-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .section-title-box .gold-bar {
+      width: 8px;
+      height: 60px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .section-title-box h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: -1px;
+      color: white;
+    }
+
+    /* Premium Info Card */
+    .info-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 30px;
+      padding: 60px;
+      max-width: 800px;
+      backdrop-filter: blur(10px);
+    }
+
+    .info-box p {
+      font-size: 1.4rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .info-box span {
+      display: block;
+      margin-top: 20px;
+      color: var(--text-dim);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1a2235;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="global-header">
+    <a href="index.html" style="color:white; text-decoration:none; display:flex; align-items:center; gap:15px;">
+      <img src="logo.jpg" style="height:60px;" onerror="this.style.display='none'">
+      <div style="line-height:1.2;">
+        <div style="font-weight:800; font-size:1.3rem; letter-spacing:1.5px;">DAVLAT KONSERVATORIYASI</div>
+        <div
+          style="font-size:0.75rem; color:var(--accent); font-weight:600; letter-spacing:1px; text-transform:uppercase;">
+          Uzbekistan State Conservatory</div>
+      </div>
+    </a>
+
+    <!-- Site Test Mode Ticker -->
+    <div class="test-mode-ticker" style="flex: 1; overflow: hidden; white-space: nowrap; margin: 0 40px; border-left: 1px solid rgba(212,175,55,0.1); border-right: 1px solid rgba(212,175,55,0.1); height: 100%; display: flex; align-items: center; background: rgba(212,175,55,0.02);">
+      <div class="ticker-content" style="display: inline-block; animation: ticker 25s linear infinite; color: var(--accent); font-weight: 700; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;">
+        <span>SAYT TEST REJIMIDA ISHLAYAPTI &nbsp; • &nbsp; САЙТ РАБОТАЕТ В ТЕСТОВОМ РЕЖИМЕ &nbsp; • &nbsp; THE SITE IS OPERATING IN TEST MODE &nbsp; • &nbsp; </span>
+        <span>SAYT TEST REJIMIDA ISHLAYAPTI &nbsp; • &nbsp; САЙТ РАБОТАЕТ В ТЕСТОВОМ РЕЖИМЕ &nbsp; • &nbsp; THE SITE IS OPERATING IN TEST MODE &nbsp; • &nbsp; </span>
+      </div>
+    </div>
+
+    <nav style="display:flex; align-items:center; gap:35px;">
+      <a href="index.html"
+        style="color:white; text-decoration:none; font-weight:700; font-size:0.85rem; text-transform:uppercase; transition:0.3s;"
+        onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='white'">Bosh Sahifa</a>
+      <a href="konservatoriya.html"
+        style="color:white; text-decoration:none; font-weight:700; font-size:0.85rem; text-transform:uppercase; transition:0.3s;"
+        onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='white'">Konservatoriya</a>
+      <a href="axborot.html"
+        style="color:white; text-decoration:none; font-weight:700; font-size:0.85rem; text-transform:uppercase; transition:0.3s;"
+        onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='white'">Axborot Xizmati</a>
+      <a href="talabalar.html"
+        style="color:var(--accent); text-decoration:none; font-weight:700; font-size:0.85rem; text-transform:uppercase;">Talabalar</a>
+    </nav>
+  </header>
+
+  <div class="page-container">
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span>TALABALAR</span>
+      </div>
+      <div class="sidebar-menu">
+        <a onclick="showSection('eco', this)" class="sidebar-item active">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <span>Ekofaol talabalar</span>
+        </a>
+        <a onclick="showSection('intl', this)" class="sidebar-item">
+          <i class="fa-solid fa-globe"></i>
+          <span>Xorijiy talabalar</span>
+        </a>
+        <a onclick="showSection('grant-apply', this)" class="sidebar-item">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Grant uchun ariza</span>
+        </a>
+        <a onclick="showSection('achievements', this)" class="sidebar-item">
+          <i class="fa-solid fa-trophy"></i>
+          <span>Talabalar yutuqlari jo'natish</span>
+        </a>
+        <a onclick="showSection('grant-test', this)" class="sidebar-item">
+          <i class="fa-solid fa-pencil"></i>
+          <span>Grant uchun test</span>
+        </a>
+        <a onclick="showSection('appeal', this)" class="sidebar-item">
+          <i class="fa-solid fa-comment-dots"></i>
+          <span>Apellyatsiya</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div id="content-container">
+        <!-- JS will inject content -->
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sections = {
+      eco: {
+        id: 'eco',
+        title: "Ekofaol talabalar",
+        content: `
+          <div class="info-box">
+            <p>Ushbu bo'limdagi ma'lumotlar tez orada joylashtiriladi.</p>
+            <span>Institutning ekologik faol talabalari...</span>
+          </div>
+        `
+      },
+      intl: {
+        id: 'intl',
+        title: "Xorijiy talabalar",
+        content: `
+          <div class="info-box">
+            <p>Xorijiy hamkor oliygohlar va almashuv dasturlari orqali kelgan talabalar uchun ma'lumotlar.</p>
+          </div>
+        `
+      },
+      'grant-apply': {
+        id: 'grant-apply',
+        title: "Grant uchun ariza",
+        content: `
+          <div class="info-box">
+            <p>Talabalar uchun ajratilgan maxsus grantlarga onlayn ariza topshirish tizimi yaqin kunlarda ishga tushadi.</p>
+          </div>
+        `
+      },
+      achievements: {
+        id: 'achievements',
+        title: "Talabalar yutuqlari",
+        content: `
+          <div class="info-box">
+            <p>O'z yutuqlaringizni biz bilan bo'lishing va institut ravnaqiga hissa qo'shing.</p>
+          </div>
+        `
+      },
+      'grant-test': {
+        id: 'grant-test',
+        title: "Grant uchun test",
+        content: `
+          <div class="info-box">
+            <p>Grant test sinovlari muddatlari va tartibi haqida batafsil ma'lumot.</p>
+          </div>
+        `
+      },
+      appeal: {
+        id: 'appeal',
+        title: "Apellyatsiya",
+        content: `
+          <div class="info-box">
+            <p>Imtihon natijalari bo'yicha arizalarni qabul qilish bo'limi.</p>
+          </div>
+        `
+      }
+    };
+
+    function showSection(id, element) {
+      const container = document.getElementById('content-container');
+      const section = sections[id];
+
+      // Update UI active state
+      document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+
+      // Update Content with animation
+      container.innerHTML = `
+        <div class="content-card">
+          <div class="section-title-box">
+             <div class="gold-bar"></div>
+             <h1>${section.title}</h1>
+          </div>
+          ${section.content}
+        </div>
+      `;
+    }
+
+    // Default load
+    window.onload = () => {
+      showSection('eco', document.querySelector('.sidebar-item.active'));
+    };
+  </script>
+
+  <footer style="background:#040814; padding:60px 0; border-top:1px solid rgba(255,255,255,0.05); margin-top:100px;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 20px;">
+      <div style="opacity:0.5; font-size:0.9rem;">&copy; 2026 O'zbekiston Davlat Konservatoriyasi. Barcha huquqlar
+        himoyalangan.</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

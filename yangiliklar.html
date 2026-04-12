@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konservatoriya Hayoti - O'zbekiston Davlat Konservatoriyasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="src/style.css">
+    <style>
+        :root { --color-primary: #202745; --color-accent: #D4AF37; }
+        body { background-color: #0a0e1f !important; color: white !important; margin: 0; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+        
+        .header-custom {
+            background: #202745; position: fixed; width: 100%; top: 0; z-index: 1000; height: 80px;
+            display: flex; align-items: center; padding: 0 20px; justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.1); box-sizing: border-box;
+        }
+
+        .info-hero { padding-top: 130px; padding-bottom: 80px; }
+        .main-title { font-size: 2.8rem; font-weight: 800; color: white; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .tab-btn { 
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); 
+            color: white; padding: 10px 25px; border-radius: 8px; cursor: pointer; 
+            font-weight: 700; text-transform: uppercase; transition: 0.3s; font-size: 0.8rem;
+        }
+        .tab-btn.active { background: var(--color-accent); color: #000; border-color: var(--color-accent); }
+
+        /* Grid Layout */
+        .news-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+            gap: 25px; 
+            margin-top: 40px; 
+        }
+
+        .news-card { 
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); 
+            border-radius: 20px; overflow: hidden; transition: 0.4s;
+            display: flex; flex-direction: column;
+        }
+        .news-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.06); border-color: var(--color-accent); }
+        
+        .card-img-box { height: 200px; overflow: hidden; position: relative; }
+        .card-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .news-card:hover .card-img-box img { transform: scale(1.1); }
+
+        .news-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .news-meta { color: var(--color-accent); font-weight: 800; font-size: 0.75rem; margin-bottom: 10px; text-transform: uppercase; }
+        .news-title { font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 12px; line-height: 1.4; height: 3.5rem; overflow: hidden; }
+        .news-excerpt { color: rgba(255,255,255,0.6); line-height: 1.6; font-size: 0.9rem; margin-bottom: 20px; overflow: hidden; height: 3rem; }
+        
+        .batafsil-btn { 
+            background: var(--color-accent); color: black; border: none; padding: 10px 20px; 
+            border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.3s;
+            font-size: 0.8rem; text-transform: uppercase; margin-top: auto; align-self: flex-start;
+        }
+
+        #newsModal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 14, 31, 0.98); backdrop-filter: blur(15px);
+            z-index: 2000; display: none; overflow-y: auto;
+        }
+        .modal-content { max-width: 800px; margin: 40px auto; padding: 30px; }
+        .modal-close { position: fixed; top: 30px; right: 40px; font-size: 2rem; color: white; cursor: pointer; z-index: 2001; }
+    </style>
+</head>
+<body>
+    <header class="header-custom">
+        <div style="display:flex; align-items:center;">
+          <img src="logo.jpg" alt="Logo" style="height:40px; filter:invert(1) brightness(1.5);">
+          <div style="margin-left:12px;" class="logo-titles">
+            <div style="color:white; font-size:0.6rem; font-weight:700; letter-spacing:1px; line-height:1;">O'ZBEKISTON DAVLAT</div>
+            <div style="color:var(--color-accent); font-size:0.9rem; font-weight:800;">KONSERVATORIYASI</div>
+          </div>
+        </div>
+        <a href="index.html" style="background:var(--color-accent); color:black; text-decoration:none; padding:8px 20px; border-radius:8px; font-weight:800; font-size:0.8rem;">BOSH SAHIFA</a>
+    </header>
+
+    <main class="info-hero">
+        <div class="container" style="max-width:1200px; margin:0 auto; padding:0 20px;">
+            <nav style="font-weight:700; font-size:0.75rem; letter-spacing:1px; margin-bottom:15px; opacity:0.5;">
+                <a href="index.html" style="color:white; text-decoration:none;">ASOSIY</a> 
+                <span style="margin:0 10px;">/</span> 
+                <span style="color:var(--color-accent)">KONSERVATORIYA HAYOTI</span>
+            </nav>
+            <h1 class="main-title">KONSERVATORIYA HAYOTI</h1>
+
+            <div style="display:flex; gap:12px; margin-bottom:40px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;">
+                <button class="tab-btn active" data-filter="all">Barchasi</button>
+                <button class="tab-btn" data-filter="news">Yangiliklar</button>
+                <button class="tab-btn" data-filter="event">Tadbirlar</button>
+                <button class="tab-btn" data-filter="announcement">E'lonlar</button>
+            </div>
+
+            <div class="news-list">
+                <!-- Yangilik -->
+                <article class="news-card filter-item news">
+                    <div class="card-img-box"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800"></div>
+                    <div class="news-content">
+                        <div class="news-meta">YANGILIKLAR | 2026-03-28</div>
+                        <h2 class="news-title">O'zbekiston Respublikasi Prezidentining tashrifi</h2>
+                        <p class="news-excerpt">Oliygoh hayotidagi tarixiy uchrashuv va yangi topshiriqlar ijrosi boshlandi...</p>
+                        <button class="batafsil-btn" onclick="openModal('news1')">Batafsil</button>
+                    </div>
+                </article>
+
+                <!-- Tadbir 1 -->
+                <article class="news-card filter-item event">
+                    <div class="card-img-box"><img src="photo_2026-04-08_12-11-22.jpg"></div>
+                    <div class="news-content">
+                        <div class="news-meta" style="color:#d4af37;">TADBIRLAR | 2026-04-14</div>
+                        <h2 class="news-title">Elmira Mirkasimova sinfi konserti</h2>
+                        <p class="news-excerpt">O'zDK Organ zalida professor Elmira Mirkasimova sinfi o'quvchilarining hisobot konserti...</p>
+                        <button class="batafsil-btn" onclick="openModal('event1')">Batafsil</button>
+                    </div>
+                </article>
+
+                <!-- E'lon -->
+                <article class="news-card filter-item announcement">
+                    <div class="card-img-box"><img src="https://images.unsplash.com/photo-1560523182-7b6483422032?auto=format&fit=crop&q=80&w=800"></div>
+                    <div class="news-content">
+                        <div class="news-meta" style="color:#2ecc71;">E'LONLAR | 2026-04-01</div>
+                        <h2 class="news-title">Qabul imtihonlari muddatlari e'lon qilindi</h2>
+                        <p class="news-excerpt">2026-2027 o'quv yili uchun hujjatlar qabul qilinishi va imtihon tartibi...</p>
+                        <button class="batafsil-btn" onclick="openModal('ann1')">Batafsil</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Layout -->
+    <div id="newsModal">
+        <span class="modal-close" onclick="closeModal()">✕</span>
+        <div id="modalBody" class="modal-content"></div>
+    </div>
+
+    <script>
+        // Filtering
+        const btns = document.querySelectorAll('.tab-btn');
+        const items = document.querySelectorAll('.filter-item');
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    item.style.display = (filter === 'all' || item.classList.contains(filter)) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        const data = {
+            'news1': { title: "O'zbekiston Respublikasi Prezidentining tashrifi", date: "2026-03-28", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1200", text: "Prezident tashrif buyurib yuksak axloq va musiqiy tarbiya haqida so'z ochdi. Konservatoriya moddiy texnik bazasi yangilanadi." },
+            'event1': { title: "Elmira Mirkasimova sinfi konserti", date: "2026-04-14", img: "photo_2026-04-08_12-11-22.jpg", text: "Organ zalida bo'lib o'tadigan mahoratli yoshlar konsertiga taklif etamiz. Dasturda jahon klassikaga shedevrlari ijro etiladi." },
+            'ann1': { title: "Qabul imtihonlari muddatlari", date: "2026-04-01", img: "https://images.unsplash.com/photo-1560523182-7b6483422032?auto=format&fit=crop&q=80&w=800", text: "Bakalavriat yo'nalishlariga hujjat topshirish 15-iyunda boshlanadi. Batafsil ma'lumot saytimizning qabul bo'limida." }
+        };
+
+        function openModal(id) {
+            const post = data[id];
+            document.getElementById('modalBody').innerHTML = `
+                <div style="color:var(--color-accent); font-weight:800; text-transform:uppercase;">${post.date}</div>
+                <h1 style="font-size:2.5rem; margin:20px 0; line-height:1.2;">${post.title}</h1>
+                <img src="${post.img}" style="width:100%; border-radius:15px; margin:20px 0;">
+                <div style="font-size:1.1rem; line-height:1.8; color:rgba(255,255,255,0.8);">${post.text}</div>
+            `;
+            document.getElementById('newsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('newsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>
